@@ -70,7 +70,6 @@ settings.json
 #macOS files
 .DS_Store
 
-*.iml
 .gradle
 /local.properties
 /.idea/caches
@@ -79,9 +78,8 @@ settings.json
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
 /build
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+
