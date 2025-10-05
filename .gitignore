@@ -1,34 +1,71 @@
-# Gradle files
+#----------------------------------------------------------------------
+#1. GENERATED BUILD FILES & DIRECTORIES
+#----------------------------------------------------------------------
+#Gradle build directories
+
 .gradle/
 build/
+*/build/
 
-# Local configuration file (sdk path, etc)
-local.properties
-
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
+#Android Studio/AGP generated files
 captures/
 .externalNativeBuild/
 .cxx/
-*.aab
+
+#Output files
 *.apk
+*.aab
+*.aar
+*.ap_
+*.dex
+*.class
+*.so
 output-metadata.json
+jacoco.exec
 
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
+#KSP (Kotlin Symbol Processing) generated directory
+#Used for Hilt, Room, and Serialization compilers
+ksp/
+#----------------------------------------------------------------------
+#2. LOCAL CONFIGURATION & SECRETS
+#----------------------------------------------------------------------
+#Local SDK path and environment configuration
+local.properties
 
-# Keystore files
+#Files containing sensitive/secret API keys (e.g., used by local.properties injection)
+#If you use a separate secrets file for GitHub Actions, exclude it here.
+secrets.properties
+
+#Google Services (e.g. APIs or Firebase) - Should be excluded if it contains production API keys
+google-services.json
+
+#Keystore files (used for signing release builds)
 *.jks
 *.keystore
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+#----------------------------------------------------------------------
+#3. IDE / ANDROID STUDIO FILES
+#----------------------------------------------------------------------
+#IntelliJ/Android Studio project files
+*.iml
+.idea/
+.vscode/ # If you use VS Code for config editing
+misc.xml
+deploymentTargetDropDown.xml
+render.experimental.xml
+tasks.json
+settings.json
 
-# Android Profiling
-*.hprof
+#Cache files
+.idea/libraries/
+
+#----------------------------------------------------------------------
+#4. LOGS, PROFILING, AND MEMORY DUMPS
+#----------------------------------------------------------------------
+#Log/OS Files
+*.log
+*.hprof # Android Profiling/Memory Dumps
+*.bak
+
+#macOS files
+.DS_Store
